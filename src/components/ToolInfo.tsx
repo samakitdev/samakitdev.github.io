@@ -7,7 +7,7 @@ import SponsorCards from './SponsorCards'
 export default function ToolInfo({ id }: { id: string }) {
   const tool = tools.find((t) => t.id === id)
   const content = toolContent[id]
-  if (!tool || !content) return null
+  if (!tool || !content || content.hideInfo) return null
 
   return (
     <section aria-labelledby="about-tool" className="mt-3 shrink-0 border-t pt-3 text-sm">
