@@ -71,6 +71,7 @@ Phase 1 — indexable
 Phase 2 — something to rank for
 - [ ] An entry in `src/config/toolContent.ts` under the tool's id: `about`, `steps` and two or
       three `faqs`, unique to the tool and true to its code (`ToolInfo.tsx` shows it)
+- [ ] One question and answer for the home page in `src/config/toolQuestions.ts`
 - [ ] `related` ids, and add this tool to each of those tools' `related`
 - [ ] `savesInput` if it persists what the user types
 - [ ] The home page lists it automatically. `ToolInfo` says data is not uploaded: if the tool

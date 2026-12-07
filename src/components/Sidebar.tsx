@@ -1,149 +1,107 @@
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, House, Search } from 'lucide-react'
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { ChevronRight, House, Search, Wrench } from 'lucide-react'
+import { categories, tools, type ToolConfig } from '@/config/tools'
 import { cn } from '@/lib/utils'
-import { categories, tools } from '@/config/tools'
-import { searchTools } from '@/utils/toolSearch'
-import { Button } from './ui/button'
-import { ScrollArea } from './ui/scroll-area'
+import type { RootState } from '@/store'
+import { toolsById } from '@/utils/toolLists'
+import { searchShortcut } from '@/lib/shortcut'
+import FooterLinks from './FooterLinks'
 
-const narrow = window.matchMedia('(max-width: 639px)')
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    'flex items-center gap-3 rounded-md px-3 py-1.5 text-sm transition-colors',
+    isActive ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+  )
 
-export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(narrow.matches)
-  const [query, setQuery] = useState('')
-  const searchRef = useRef<HTMLInputElement>(null)
-  const focusSearch = useRef(false)
-  const navigate = useNavigate()
+function Group({ title, links, open, onToggle, onNavigate }: {
+  title: string
+  links: ToolConfig[]
+  open: boolean
+  onToggle: () => void
+  onNavigate?: () => void
+}) {
+  return (
+    <div>
+      <button
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-accent"
+        onClick={onToggle}
+      >
+        <span className="flex-1">{title}</span>
+        <span className="text-xs text-muted-foreground">{links.length}</span>
+        <ChevronRight aria-hidden className={cn('h-4 w-4 text-muted-foreground transition-transform', open && 'rotate-90')} />
+      </button>
+      {open && (
+        <ul className="mb-1 ml-3 border-l pl-1">
+          {links.map((tool) => (
+            <li key={tool.id}>
+              <NavLink to={tool.path} end className={linkClass} onClick={onNavigate}>
+                <tool.icon aria-hidden className="h-4 w-4 shrink-0" />
+                <span>{tool.label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
-  const searching = !collapsed && query.trim() !== ''
-  const home = { id: 'home', label: 'Home', icon: House, path: '/' }
-  const results = searching ? searchTools(tools, query) : []
-  // Search results are one list, best match first. Otherwise the tools are grouped.
-  const sections = searching
-    ? [{ title: '', links: results }]
-    : [
-        { title: '', links: [home] },
-        ...categories.map((title) => ({ title, links: tools.filter((t) => t.category === title) })),
-      ]
+export default function Sidebar({ onSearch, onNavigate, className }: {
+  onSearch: () => void
+  onNavigate?: () => void
+  className?: string
+}) {
+  const { pathname } = useLocation()
+  const { recent, starred } = useSelector((state: RootState) => state.toolLists)
+  const current = tools.find((t) => t.path === pathname.replace(/\/$/, ''))?.category
+  // Groups the user has opened or closed; the rest are open only if they hold the current tool.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({})
 
-  // The box does not exist while collapsed, so focus it once it has appeared.
-  useEffect(() => {
-    if (!collapsed && focusSearch.current) searchRef.current?.focus()
-    focusSearch.current = false
-  }, [collapsed])
-
-  const onSearchKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') setQuery('')
-    if (e.key === 'Enter' && results[0]) {
-      navigate(results[0].path)
-      setQuery('')
-    }
-  }
-
-  // Follow the window across the breakpoint; the button still overrides in between.
-  useEffect(() => {
-    const onChange = (e: MediaQueryListEvent) => setCollapsed(e.matches)
-    narrow.addEventListener('change', onChange)
-    return () => narrow.removeEventListener('change', onChange)
-  }, [])
+  const groups = [
+    { title: 'Starred', links: toolsById(tools, starred) },
+    { title: 'Recent', links: toolsById(tools, recent) },
+    ...categories.map((title) => ({ title, links: tools.filter((t) => t.category === title) })),
+  ].filter((group) => group.links.length > 0)
 
   return (
-    <aside
-      className={cn(
-        'flex shrink-0 flex-col border-r bg-background transition-all duration-300',
-        collapsed ? 'w-16' : 'w-56'
-      )}
-    >
-      {/* Logo area */}
-      <div className="flex h-14 items-center border-b px-3">
-        {!collapsed && (
-          <span className="text-sm font-semibold tracking-tight">SamaKit</span>
-        )}
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn('ml-auto h-8 w-8', collapsed && 'mx-auto')}
-          onClick={() => setCollapsed(!collapsed)}
+    <aside className={cn('flex w-64 shrink-0 flex-col bg-background', className)}>
+      <Link to="/" className="flex h-14 shrink-0 items-center gap-2 border-b px-4 text-sm font-semibold tracking-tight" onClick={onNavigate}>
+        <Wrench aria-hidden className="h-5 w-5" />
+        SamaKit
+      </Link>
+      <div className="space-y-1 p-2">
+        <button
+          className="flex h-9 w-full items-center gap-2 rounded-md border px-3 text-sm text-muted-foreground hover:bg-accent"
+          onClick={onSearch}
         >
-          {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-        </Button>
+          <Search aria-hidden className="h-4 w-4" />
+          <span className="flex-1 text-left">Search tools</span>
+          <kbd className="rounded border px-1.5 text-xs">{searchShortcut}</kbd>
+        </button>
+        <NavLink to="/" end className={linkClass} onClick={onNavigate}>
+          <House aria-hidden className="h-4 w-4" />
+          Home
+        </NavLink>
       </div>
-
-      {/* Search */}
-      <div className="px-2 pt-3">
-        {collapsed ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="w-full"
-            aria-label="Search tools"
-            title="Search tools"
-            onClick={() => {
-              focusSearch.current = true
-              setCollapsed(false)
-            }}
-          >
-            <Search className="h-5 w-5" />
-          </Button>
-        ) : (
-          <input
-            ref={searchRef}
-            type="search"
-            aria-label="Search tools"
-            placeholder="Search tools"
-            spellCheck={false}
-            className="h-9 w-full rounded-md border bg-background px-3 text-sm"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={onSearchKey}
-          />
-        )}
-      </div>
-
-      {/* Navigation */}
-      <ScrollArea className="flex-1 px-2 py-3">
-        <nav className="flex flex-col gap-1">
-          {sections.map(({ title, links }) => (
-            <div key={title || links[0]?.id} role={title ? 'group' : undefined} aria-label={title || undefined} className="flex flex-col gap-1">
-              {/* Collapsed, there is no room for a name, so a line marks the next group. */}
-              {title &&
-                (collapsed ? (
-                  <div aria-hidden className="mx-2 my-1 border-t" />
-                ) : (
-                  <div aria-hidden className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    {title}
-                  </div>
-                ))}
-              {links.map((tool) => (
-                <NavLink
-                  key={tool.id}
-                  to={tool.path}
-                  end
-                  onClick={() => setQuery('')}
-                  title={collapsed ? tool.label : undefined}
-                  aria-label={tool.label}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                      isActive
-                        ? 'bg-accent text-accent-foreground'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-                      collapsed && 'justify-center px-2'
-                    )
-                  }
-                >
-                  <tool.icon className="h-5 w-5 shrink-0" />
-                  {!collapsed && <span>{tool.label}</span>}
-                </NavLink>
-              ))}
-            </div>
-          ))}
-          {searching && results.length === 0 && (
-            <p role="status" className="px-3 py-2 text-sm text-muted-foreground">No tools found</p>
-          )}
-        </nav>
-      </ScrollArea>
+      <nav aria-label="Tools" className="flex-1 space-y-0.5 overflow-y-auto border-t p-2">
+        {groups.map(({ title, links }) => {
+          const open = toggled[title] ?? title === current
+          return (
+            <Group
+              key={title}
+              title={title}
+              links={links}
+              open={open}
+              onToggle={() => setToggled({ ...toggled, [title]: !open })}
+              onNavigate={onNavigate}
+            />
+          )
+        })}
+      </nav>
+      <FooterLinks className="px-4 py-3" onNavigate={onNavigate} />
     </aside>
   )
 }

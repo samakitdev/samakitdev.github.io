@@ -11,6 +11,9 @@ export const categories = [
   'Developer utilities',
 ] as const
 
+/** The "Start with" row on the home page; the first one is highlighted. */
+export const featuredIds = ['pdf-merge', 'pdf-split', 'pdf-sign', 'images-to-pdf', 'parser', 'diff', 'base64', 'jwt']
+
 export interface ToolConfig {
   id: string
   category: (typeof categories)[number]
@@ -33,6 +36,24 @@ export const homePage = {
   description:
     'Free tools to format and compare JSON, convert files, and work with Base64, UUIDs, hashes, keys and signatures.',
 }
+
+/** Pages of text, linked from the sidebar and the home page. */
+export const infoPages = [
+  {
+    path: '/about',
+    label: 'About',
+    seoTitle: 'About: Free Developer and PDF Tools',
+    description:
+      'What SamaKit is, which developer and PDF tools it includes, how it works in your browser and how to report a problem.',
+  },
+  {
+    path: '/privacy-policy',
+    label: 'Privacy Policy',
+    seoTitle: 'Privacy Policy',
+    description:
+      'What SamaKit saves in your browser, what its host logs and how to delete saved data. Your files and text are not uploaded.',
+  },
+]
 
 export const tools: ToolConfig[] = [
   {

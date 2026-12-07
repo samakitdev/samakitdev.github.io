@@ -10,6 +10,7 @@ import base64InputReducer from './slices/base64InputSlice'
 import base64UiReducer from './slices/base64UiSlice'
 import markdownInputReducer from './slices/markdownInputSlice'
 import prefsReducer from './slices/prefsSlice'
+import toolListsReducer from './slices/toolListsSlice'
 import { filterPersisted } from '@/lib/persistFilter'
 
 const filteredStorage = {
@@ -21,7 +22,7 @@ const filteredStorage = {
 const persistConfig = {
   key: 'root',
   storage: filteredStorage,
-  whitelist: ['theme', 'diff', 'comparatorUi', 'parserInput', 'parserUi', 'base64Input', 'base64Ui', 'markdownInput', 'prefs'],
+  whitelist: ['theme', 'diff', 'comparatorUi', 'parserInput', 'parserUi', 'base64Input', 'base64Ui', 'markdownInput', 'prefs', 'toolLists'],
 }
 
 const rootReducer = combineReducers({
@@ -34,6 +35,7 @@ const rootReducer = combineReducers({
   base64Ui: base64UiReducer,
   markdownInput: markdownInputReducer,
   prefs: prefsReducer,
+  toolLists: toolListsReducer,
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

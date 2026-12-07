@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { tools } from '@/config/tools'
 import Layout from '@/components/Layout'
@@ -7,12 +7,17 @@ import ToolLoader from '@/components/ToolLoader'
 import Home from '@/components/Home'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
+const About = lazy(() => import('@/components/About'))
+const PrivacyPolicy = lazy(() => import('@/components/PrivacyPolicy'))
+
 export default function App() {
   return (
     <TooltipProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="/about" element={<Suspense fallback={null}><About /></Suspense>} />
+          <Route path="/privacy-policy" element={<Suspense fallback={null}><PrivacyPolicy /></Suspense>} />
           {tools.map((tool) => (
             <Route
               key={tool.id}

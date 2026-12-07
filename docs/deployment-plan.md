@@ -26,7 +26,7 @@ public, branch `main`.
 BASE=https://samakit.com
 curl -s -o /dev/null -w '%{http_code}\n' $BASE/json-parser        # 200
 curl -s $BASE/json-parser | grep -o '<title>.*</title>'           # JSON Parser, Formatter ...
-curl -s $BASE/sitemap.xml | grep -o '<loc>' | wc -l               # 44
+curl -s $BASE/sitemap.xml | grep -o '<loc>' | wc -l               # 46
 ```
 
 ## Still to do

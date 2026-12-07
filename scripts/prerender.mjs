@@ -1,4 +1,4 @@
-// Runs after `vite build`: writes one HTML file per tool, so each address answers with
+// Runs after `vite build`: writes one HTML file per page, so each address answers with
 // HTTP 200 and its own metadata. With SITE_URL set (the public address of the site) it also
 // writes canonical links, sitemap.xml and robots.txt.
 import { readFile, writeFile } from 'node:fs/promises'
@@ -17,7 +17,7 @@ const vite = await createServer({
 })
 
 try {
-  const { homePage, tools } = await vite.ssrLoadModule('/src/config/tools.ts')
+  const { homePage, infoPages, tools } = await vite.ssrLoadModule('/src/config/tools.ts')
   const { pageHtml, sitemapXml, robotsTxt } = await vite.ssrLoadModule('/src/utils/prerender.ts')
   const template = await readFile(path.join(outDir, 'index.html'), 'utf8')
   const urls = []
@@ -26,7 +26,7 @@ try {
   // first because index.html is about to become the home page.
   await writeFile(path.join(outDir, '404.html'), template)
 
-  for (const page of [homePage, ...tools]) {
+  for (const page of [homePage, ...infoPages, ...tools]) {
     const url = siteUrl && `${siteUrl}${page.path}`
     if (url) urls.push(url)
     const html = pageHtml(template, {
@@ -34,7 +34,7 @@ try {
       description: page.description,
       url,
       imageUrl: siteUrl && `${siteUrl}/og-image.png`,
-      appName: page.label,
+      appName: tools.includes(page) ? page.label : undefined,
     })
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
     await writeFile(path.join(outDir, file), html)
@@ -44,7 +44,7 @@ try {
     await writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml(urls))
     await writeFile(path.join(outDir, 'robots.txt'), robotsTxt(`${siteUrl}/sitemap.xml`))
   }
-  console.log(`prerender: home and ${tools.length} tool pages${siteUrl ? `, sitemap for ${siteUrl}` : ' (no SITE_URL, so no sitemap)'}`)
+  console.log(`prerender: home, ${infoPages.length} information pages and ${tools.length} tool pages${siteUrl ? `, sitemap for ${siteUrl}` : ' (no SITE_URL, so no sitemap)'}`)
 } finally {
   await vite.close()
 }

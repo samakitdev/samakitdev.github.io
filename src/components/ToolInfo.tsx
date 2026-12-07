@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { toolContent } from '@/config/toolContent'
 import { tools } from '@/config/tools'
+import SponsorCards from './SponsorCards'
 
 /** The explanation under a tool: what it does, how to use it, questions and related tools. */
 export default function ToolInfo({ id }: { id: string }) {
@@ -19,6 +20,8 @@ export default function ToolInfo({ id }: { id: string }) {
             {content.savesInput && ' What you type is saved in this browser until you turn off “Saving inputs”.'}
           </p>
         </div>
+
+        <SponsorCards />
 
         <div className="space-y-2">
           <h3 className="font-medium">How to use it</h3>
