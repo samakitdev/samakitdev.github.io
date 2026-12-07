@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Download } from 'lucide-react'
+import { thumbnail } from '@/lib/imageCanvas'
 import { canvasBytes, openPdf } from '@/lib/pdfRender'
 import { baseName, parseRanges, zipFiles, type NamedFile } from '@/utils/pdf'
 import { Button } from './ui/button'
@@ -8,15 +9,6 @@ import { ErrorText, fieldClass, Segmented, ToolPage } from './shared'
 
 interface Result extends NamedFile {
   thumb: string
-}
-
-function thumbnail(source: HTMLCanvasElement): string {
-  const scale = Math.min(1, 240 / Math.max(source.width, source.height))
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.max(1, Math.round(source.width * scale))
-  canvas.height = Math.max(1, Math.round(source.height * scale))
-  canvas.getContext('2d')!.drawImage(source, 0, 0, canvas.width, canvas.height)
-  return canvas.toDataURL('image/jpeg', 0.8)
 }
 
 export default function PdfToImages() {

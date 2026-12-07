@@ -9,7 +9,7 @@ export default function About() {
     <InfoPage title="About SamaKit">
       <section>
         <p>
-          SamaKit is a free set of {tools.length} tools for developers and for everyday PDF work.
+          SamaKit is a free set of {tools.length} tools for developers and for everyday work with PDFs, images and text.
           There is no account to create. You open a tool and use it.
         </p>
       </section>
@@ -32,6 +32,11 @@ export default function About() {
           The tools are programs that run in your browser. The text you type and the files you open are
           processed on your device and are not uploaded. The <Link to="/privacy-policy">privacy policy</Link> says
           what is saved in your browser.
+        </p>
+        <p>
+          HEIC to JPG reads photos with <a href="https://github.com/strukturag/libheif" target="_blank" rel="noopener noreferrer">libheif</a>,
+          packaged as <a href="https://github.com/catdad-experiments/libheif-js" target="_blank" rel="noopener noreferrer">libheif-js</a> and
+          licensed under the LGPL-3.0.
         </p>
       </section>
 

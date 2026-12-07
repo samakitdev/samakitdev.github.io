@@ -9,9 +9,18 @@ export interface PageMeta {
   imageUrl?: string
   /** Name of the tool, on pages that are one: adds WebApplication structured data. */
   appName?: string
+  /** The tool's group in the registry. */
+  category?: string
 }
 
-function headTags({ title, description, url, imageUrl, appName }: PageMeta): string {
+// Groups not listed are for developers.
+const APP_CATEGORIES: Record<string, string> = {
+  'PDF and documents': 'UtilitiesApplication',
+  Images: 'MultimediaApplication',
+  Text: 'UtilitiesApplication',
+}
+
+function headTags({ title, description, url, imageUrl, appName, category = '' }: PageMeta): string {
   const meta = (attr: 'name' | 'property', key: string, value: string) =>
     `<meta ${attr}="${key}" content="${escape(value)}" />`
   const tags = [
@@ -32,7 +41,7 @@ function headTags({ title, description, url, imageUrl, appName }: PageMeta): str
       name: appName,
       description,
       ...(url && { url }),
-      applicationCategory: 'DeveloperApplication',
+      applicationCategory: APP_CATEGORIES[category] ?? 'DeveloperApplication',
       operatingSystem: 'Any',
       isAccessibleForFree: true,
     }

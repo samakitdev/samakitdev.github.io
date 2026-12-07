@@ -51,4 +51,10 @@ export const toolQuestions: Record<string, { q: string; a: string }> = {
   chmod: { q: 'How do I work out a Unix file permission number?', a: 'Tick the permissions in chmod Calculator and copy the command it shows.' },
   cidr: { q: 'How many hosts are in a subnet?', a: 'Enter the address and prefix, such as 10.0.0.5/22, in IP / CIDR to see the range and host count.' },
   curl: { q: 'How do I turn a cURL command into code?', a: 'Paste it into cURL Converter and choose JavaScript or Python.' },
+
+  'word-counter': { q: 'How many words is my essay?', a: 'Paste it into Word Counter to see the words, characters, sentences and reading time.' },
+  'image-resizer': { q: 'How do I make a photo’s file size smaller?', a: 'Add it to Image Resizer, lower the quality or the dimensions, press Process and download the result.' },
+  'heic-to-jpg': { q: 'How do I open an iPhone photo that will not display?', a: 'If it is a .heic file, HEIC to JPG turns it into a JPG that ordinary programs can open.' },
+  'image-to-base64': { q: 'How do I turn a picture into Base64?', a: 'Choose it in Image to Base64 and copy the data URL, HTML or CSS.' },
+  'base64-to-image': { q: 'How do I view an image stored as Base64?', a: 'Paste the string into Base64 to Image to preview and download it.' },
 }

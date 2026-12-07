@@ -1,9 +1,10 @@
-import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, type LucideIcon } from 'lucide-react'
+import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, type LucideIcon } from 'lucide-react'
 import { lazy } from 'react'
 
 /** Home page groups, in the order they are shown. */
 export const categories = [
   'PDF and documents',
+  'Images',
   'JSON and data',
   'Encoding and conversion',
   'Security',
@@ -34,7 +35,7 @@ export const homePage = {
   path: '/',
   seoTitle: 'Developer Tools That Run in Your Browser',
   description:
-    'Free tools to format and compare JSON, convert files, and work with Base64, UUIDs, hashes, keys and signatures.',
+    'Free tools to edit PDFs, resize images, count words, format JSON, convert files and generate keys, in your browser.',
 }
 
 /** Pages of text, linked from the sidebar and the home page. */
@@ -42,9 +43,9 @@ export const infoPages = [
   {
     path: '/about',
     label: 'About',
-    seoTitle: 'About: Free Developer and PDF Tools',
+    seoTitle: 'About: Free Developer, PDF and Image Tools',
     description:
-      'What SamaKit is, which developer and PDF tools it includes, how it works in your browser and how to report a problem.',
+      'What SamaKit is, which developer, PDF and image tools it has, how it works in your browser and how to report a problem.',
   },
   {
     path: '/privacy-policy',
@@ -541,5 +542,60 @@ export const tools: ToolConfig[] = [
     icon: ListOrdered,
     path: '/add-page-numbers-to-pdf',
     component: lazy(() => import('@/components/PdfPageNumbers')),
+  },
+  {
+    id: 'word-counter',
+    category: 'Text',
+    seoTitle: 'Word Counter: Count Words and Characters',
+    description:
+      'Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Your text is not uploaded.',
+    label: 'Word Counter',
+    icon: WholeWord,
+    path: '/word-counter',
+    component: lazy(() => import('@/components/WordCounter')),
+  },
+  {
+    id: 'image-resizer',
+    category: 'Images',
+    seoTitle: 'Image Resizer and Compressor, No Upload',
+    description:
+      'Resize and compress JPG, PNG and WebP images by pixels or percent, and compare file sizes. Your images are not uploaded.',
+    label: 'Image Resizer',
+    icon: Scaling,
+    path: '/image-resizer-compressor',
+    component: lazy(() => import('@/components/ImageResizer')),
+  },
+  {
+    id: 'heic-to-jpg',
+    category: 'Images',
+    seoTitle: 'HEIC to JPG Converter, No Upload',
+    description:
+      'Convert iPhone HEIC and HEIF photos to JPG or PNG, one or many at a time. Photos are converted in your browser.',
+    label: 'HEIC to JPG',
+    icon: Images,
+    path: '/heic-to-jpg',
+    component: lazy(() => import('@/components/HeicToJpg')),
+  },
+  {
+    id: 'image-to-base64',
+    category: 'Images',
+    seoTitle: 'Image to Base64 Converter',
+    description:
+      'Convert a PNG, JPG, SVG or other image to a Base64 string, data URL, HTML img tag or CSS background.',
+    label: 'Image to Base64',
+    icon: FileCode2,
+    path: '/image-to-base64',
+    component: lazy(() => import('@/components/ImageToBase64')),
+  },
+  {
+    id: 'base64-to-image',
+    category: 'Images',
+    seoTitle: 'Base64 to Image Converter',
+    description:
+      'Paste a Base64 string or data URL to preview the image, check its size and download it as a file.',
+    label: 'Base64 to Image',
+    icon: Image,
+    path: '/base64-to-image',
+    component: lazy(() => import('@/components/Base64ToImage')),
   },
 ]

@@ -53,7 +53,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Is Base64 a form of encryption?', a: 'No. Anyone can decode it. Do not use it to protect secrets.' },
       { q: 'Does it accept URL-safe Base64?', a: 'Yes, when decoding text, with or without padding. Encoding produces standard Base64.' },
     ],
-    related: ['url', 'hash', 'jwt', 'html-entities'],
+    related: ['url', 'hash', 'jwt', 'html-entities', 'image-to-base64', 'base64-to-image'],
     savesInput: true,
   },
   'doc-converter': {
@@ -197,7 +197,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Are changes inside a line highlighted?', a: 'Yes. Changed words and symbols are marked, unless the two lines have no words in common or are very long.' },
       { q: 'Is there a size limit?', a: 'Large texts that share little cannot be compared. Texts with small differences can be much longer.' },
     ],
-    related: ['diff', 'regex', 'markdown', 'case'],
+    related: ['diff', 'regex', 'markdown', 'case', 'word-counter'],
   },
   password: {
     about: "Create random passwords using your browser's cryptographic random number generator.",
@@ -285,7 +285,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'How are words found?', a: 'By spaces, punctuation and changes from lower to upper case, so parseHTTPResponse is three words.' },
       { q: 'Are many lines handled?', a: 'Yes. Each line is converted on its own.' },
     ],
-    related: ['json-ts', 'text-diff'],
+    related: ['json-ts', 'text-diff', 'word-counter'],
   },
   chmod: {
     about: 'See what a permission number means, or build one from checkboxes.',
@@ -397,7 +397,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Which formats can I use?', a: 'Any your browser can display, such as JPG, PNG, WebP and GIF. Only the first frame of an animation is used.' },
       { q: 'Is the quality changed?', a: 'Images keep their pixel size. JPG photos are saved again at high quality, and photo details such as location are not copied.' },
     ],
-    related: ['pdf-merge', 'pdf-to-images'],
+    related: ['pdf-merge', 'pdf-to-images', 'image-resizer', 'heic-to-jpg'],
   },
   'pdf-to-images': {
     about: 'Turn pages of a PDF into pictures for slides, documents or sharing.',
@@ -473,5 +473,65 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Are existing page numbers replaced?', a: 'No. New numbers are added on top of the page, so choose a free corner.' },
     ],
     related: ['pdf-watermark', 'pdf-merge'],
+  },
+  'word-counter': {
+    about: 'See how long a text is while you write it: words, characters with and without spaces, sentences, paragraphs, and the time it takes to read or say it.',
+    steps: [
+      'Type or paste your text, or upload a plain text file.',
+      'Read the counts, which change as you type.',
+    ],
+    faqs: [
+      { q: 'What counts as a word?', a: 'Letters or numbers between spaces or dashes, so “well-known” is one word and a lone symbol is none. Chinese, Japanese and Thai text is split by your browser’s dictionary, so totals can differ between apps.' },
+      { q: 'How are reading and speaking time worked out?', a: 'At 238 words a minute for silent reading and 130 for speaking. Your own pace may differ.' },
+      { q: 'Why is the sentence count not exact?', a: 'Sentences are found from punctuation and line breaks, so an abbreviation such as “Dr. Lee” can count as an extra one.' },
+    ],
+    related: ['case', 'text-diff'],
+    savesInput: true,
+  },
+  'image-resizer': {
+    about: 'Change the width and height of images, shrink their file size, or both at once. Each result shows its new dimensions and how much smaller it is.',
+    steps: [
+      'Choose one or more images.',
+      'Keep the size, or enter pixels or a percentage. Then choose the format and quality.',
+      'Press Process, and download the images one by one or as a ZIP file.',
+    ],
+    faqs: [
+      { q: 'Why does my PNG barely get smaller?', a: 'PNG keeps every pixel exactly, so the quality setting does not apply to it. Save as WebP or JPG, or reduce the dimensions. JPG has no transparency: clear areas turn white.' },
+      { q: 'Is photo information such as location kept?', a: 'A newly saved image has none. If saving again would make a file larger and nothing else changed, the original is returned as it was, with its information.' },
+      { q: 'What happens to an animated GIF?', a: 'Only its first frame is saved. Formats other than JPG, PNG and WebP are saved as PNG unless you choose otherwise.' },
+    ],
+    related: ['heic-to-jpg', 'images-to-pdf'],
+  },
+  'heic-to-jpg': {
+    about: 'HEIC is the format iPhones use for photos, and many programs and websites cannot open it. Turn these photos into ordinary JPG or PNG files.',
+    steps: [
+      'Choose or drop your .heic or .heif files.',
+      'Pick JPG or PNG, and the JPG quality.',
+      'Press Convert, then download the photos one by one or as a ZIP file.',
+    ],
+    faqs: [
+      { q: 'Is anything lost in the conversion?', a: 'Date, location and camera details are not copied, and the colour profile is dropped, so colours can look slightly different.' },
+      { q: 'What about Live Photos or bursts?', a: 'Only the main still picture of each file is converted.' },
+      { q: 'Why does converting take a few seconds?', a: 'The decoder is downloaded the first time you convert, and a large photo takes time to decode on your device.' },
+    ],
+    related: ['image-resizer', 'images-to-pdf'],
+  },
+  'image-to-base64': {
+    about: 'Embed a small picture directly in HTML, CSS, JSON or a test fixture instead of linking to a file.',
+    steps: ['Choose or drop an image.', 'Pick Data URL, Base64 only, HTML or CSS.', 'Copy or download the result.'],
+    faqs: [
+      { q: 'What is the difference between a data URL and Base64 only?', a: 'A data URL starts with the image type, such as data:image/png;base64, so a browser can show it. Base64 only is the part after that.' },
+      { q: 'Why is the result bigger than the file?', a: 'Base64 uses four characters for every three bytes, so it is about a third larger.' },
+    ],
+    related: ['base64-to-image', 'base64'],
+  },
+  'base64-to-image': {
+    about: 'See what is inside a Base64 string from an API response, a database or a stylesheet, and save it as a file.',
+    steps: ['Paste the string, or upload a text file holding it.', 'Check the preview, type and size.', 'Press Download.'],
+    faqs: [
+      { q: 'Which inputs work?', a: 'Bare Base64, a data URL, a quoted string, a CSS url(...) value or an img tag.' },
+      { q: 'Which image types are recognised?', a: 'PNG, JPG, GIF, WebP, BMP and SVG. A data URL with another image type works if your browser can show it.' },
+    ],
+    related: ['image-to-base64', 'base64'],
   },
 }

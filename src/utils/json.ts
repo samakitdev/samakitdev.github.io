@@ -1,3 +1,4 @@
+import { formatBytes } from './formatBytes'
 export interface ParseError {
   message: string
   line?: number
@@ -88,6 +89,5 @@ export function textStats(text: string): string {
   if (!text) return '0 characters'
   const count = (n: number, noun: string) => `${n.toLocaleString('en-US')} ${noun}${n === 1 ? '' : 's'}`
   const bytes = new TextEncoder().encode(text).length
-  const size = bytes < 1024 ? `${bytes} B` : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 ** 2).toFixed(1)} MB`
-  return `${count([...text].length, 'character')} · ${count(text.split('\n').length, 'line')} · ${size}`
+  return `${count([...text].length, 'character')} · ${count(text.split('\n').length, 'line')} · ${formatBytes(bytes)}`
 }

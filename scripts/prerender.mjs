@@ -35,6 +35,7 @@ try {
       url,
       imageUrl: siteUrl && `${siteUrl}/og-image.png`,
       appName: tools.includes(page) ? page.label : undefined,
+      category: page.category,
     })
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
     await writeFile(path.join(outDir, file), html)

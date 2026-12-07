@@ -24,8 +24,8 @@ export default function PrivacyPolicy() {
           <li>Your theme and view settings.</li>
           <li>The tools you starred or opened recently.</li>
           <li>
-            What you type into JSON Parser, JSON Comparator, Base64 and Markdown Preview, so it is still
-            there when you come back. Very large inputs are not saved.
+            What you type into JSON Parser, JSON Comparator, Base64, Markdown Preview and Word Counter, so it is
+            still there when you come back. Very large inputs are not saved.
           </li>
         </ul>
         <p>

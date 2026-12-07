@@ -7,6 +7,7 @@ const INPUT_FIELDS: Record<string, string[]> = {
   parserInput: ['text'],
   base64Input: ['text'],
   markdownInput: ['text'],
+  wordCounterInput: ['text'],
 }
 
 /**

@@ -1,10 +1,7 @@
 import { degrees, EncryptedPDFError, PDFDict, PDFDocument, PDFName, PDFRawStream, type PDFPage } from '@cantoo/pdf-lib'
-import { zipSync } from 'fflate'
+import type { NamedFile } from './zip'
 
-export interface NamedFile {
-  name: string
-  bytes: Uint8Array
-}
+export { baseName, zipFiles, type NamedFile } from './zip'
 
 export async function loadPdf({ name, bytes }: NamedFile): Promise<PDFDocument> {
   try {
@@ -172,10 +169,3 @@ export async function imagesToPdf(
   }
   return doc.save()
 }
-
-/** PDFs and images are already compressed, so they are only stored. */
-export function zipFiles(files: NamedFile[]): Uint8Array {
-  return zipSync(Object.fromEntries(files.map((f) => [f.name, f.bytes])), { level: 0 })
-}
-
-export const baseName = (name: string) => name.replace(/\.[^.]*$/, '') || name

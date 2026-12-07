@@ -73,9 +73,9 @@ export default function Home() {
     <div className="mx-auto w-full max-w-5xl space-y-8 py-2 sm:py-6">
       <div className="flex items-start gap-8">
         <div className="min-w-0 flex-1 space-y-4">
-          <h1 className="max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">Free developer and PDF tools in your browser</h1>
+          <h1 className="max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">Free developer, PDF and image tools in your browser</h1>
           <p className="max-w-xl text-muted-foreground">
-            Edit PDFs, format and compare JSON, convert between formats and generate keys.
+            Edit PDFs, resize images, format and compare JSON, convert between formats and generate keys.
             Your data is processed on your device and is not uploaded.
           </p>
           <div className="relative max-w-2xl">
