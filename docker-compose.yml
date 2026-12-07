@@ -1,0 +1,7 @@
+services:
+  samakit:
+    build: .
+    container_name: samakit
+    ports:
+      - "5000:80"
+    restart: unless-stopped
