@@ -11,10 +11,11 @@ but the behaviour below has not been exercised. Tick an item once it has been ch
 
 ## Needs a GitHub Pages deploy
 
-- [ ] The updated workflow runs, including `actions/configure-pages`
-- [ ] `/json-parser` returns 200 without `.html`
-- [ ] Canonical links and `sitemap.xml` use the right address, before and after the custom domain
-- [ ] Reloading a tool page under the real site address
+- [x] The workflow runs, including `actions/configure-pages` (7 Dec 2026)
+- [x] `/json-parser` returns 200 without `.html`
+- [x] Canonical links and `sitemap.xml` use the right address on `samakitdev.github.io`
+- [ ] The same after a custom domain is set
+- [x] Opening a tool page directly under the real site address
 
 ## Needs a browser
 
