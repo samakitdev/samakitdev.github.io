@@ -54,6 +54,7 @@ export const toolQuestions: Record<string, { q: string; a: string }> = {
 
   'word-counter': { q: 'How many words is my essay?', a: 'Paste it into Word Counter to see the words, characters, sentences and reading time.' },
   'image-resizer': { q: 'How do I make a photo’s file size smaller?', a: 'Add it to Image Resizer, lower the quality or the dimensions, press Process and download the result.' },
+  'image-cropper': { q: 'How do I cut out part of a picture?', a: 'Open it in Image Cropper, drag the box over the part you want and press Download crop.' },
   'heic-to-jpg': { q: 'How do I open an iPhone photo that will not display?', a: 'If it is a .heic file, HEIC to JPG turns it into a JPG that ordinary programs can open.' },
   'image-to-base64': { q: 'How do I turn a picture into Base64?', a: 'Choose it in Image to Base64 and copy the data URL, HTML or CSS.' },
   'base64-to-image': { q: 'How do I view an image stored as Base64?', a: 'Paste the string into Base64 to Image to preview and download it.' },

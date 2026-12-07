@@ -1,6 +1,6 @@
 # SamaKit: Traffic Growth Plan
 
-**Status:** word counter, image resizer and compressor, and HEIC to JPG are built, not deployed (7 Dec 2026).
+**Status:** word counter, image resizer and compressor, and HEIC to JPG are deployed on samakit.com (7 Dec 2026).
 Phase 0 is not done. The table below describes the site before these tools.
 **Goal:** more visits from search, by adding tools people look for outside software development.
 

@@ -1,4 +1,4 @@
-import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, type LucideIcon } from 'lucide-react'
+import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, Crop, type LucideIcon } from 'lucide-react'
 import { lazy } from 'react'
 
 /** Home page groups, in the order they are shown. */
@@ -564,6 +564,17 @@ export const tools: ToolConfig[] = [
     icon: Scaling,
     path: '/image-resizer-compressor',
     component: lazy(() => import('@/components/ImageResizer')),
+  },
+  {
+    id: 'image-cropper',
+    category: 'Images',
+    seoTitle: 'Crop Image Online, No Upload',
+    description:
+      'Crop JPG, PNG and WebP images by dragging or typing exact pixels, with square, 16:9 and other shapes. No upload.',
+    label: 'Image Cropper',
+    icon: Crop,
+    path: '/image-cropper',
+    component: lazy(() => import('@/components/ImageCropper')),
   },
   {
     id: 'heic-to-jpg',
