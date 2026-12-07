@@ -14,7 +14,7 @@ but the behaviour below has not been exercised. Tick an item once it has been ch
 - [x] The workflow runs, including `actions/configure-pages` (7 Dec 2026)
 - [x] `/json-parser` returns 200 without `.html`
 - [x] Canonical links and `sitemap.xml` use the right address on `samakitdev.github.io`
-- [ ] The same after a custom domain is set
+- [x] The same after the custom domain, `samakit.com`, was set
 - [x] Opening a tool page directly under the real site address
 
 ## Needs a browser
