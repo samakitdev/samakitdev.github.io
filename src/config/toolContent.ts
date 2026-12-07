@@ -502,7 +502,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Is photo information such as location kept?', a: 'A newly saved image has none. If saving again would make a file larger and nothing else changed, the original is returned as it was, with its information.' },
       { q: 'What happens to an animated GIF?', a: 'Only its first frame is saved. Formats other than JPG, PNG and WebP are saved as PNG unless you choose otherwise.' },
     ],
-    related: ['heic-to-jpg', 'images-to-pdf', 'image-cropper', 'collage-maker'],
+    related: ['heic-to-jpg', 'images-to-pdf', 'image-cropper', 'collage-maker', 'meme-maker'],
   },
   'image-cropper': {
     about: 'Cut away the edges of a picture and keep the part you want, at any shape or a fixed one such as square or 16:9.',
@@ -515,7 +515,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Does cropping lower the quality?', a: 'The part you keep is not scaled. Saving as PNG keeps its pixels as the browser read them; JPG and WebP compress it again, at the quality you set.' },
       { q: 'Is photo information such as location kept?', a: 'No. The cropped file is newly saved and does not carry the original’s date, location or camera details.' },
     ],
-    related: ['image-resizer', 'heic-to-jpg', 'collage-maker'],
+    related: ['image-resizer', 'heic-to-jpg', 'collage-maker', 'meme-maker'],
   },
   'collage-maker': {
     about: 'Arrange several photos into one picture, as a grid, 2 × 1, 2 × 2, a row, a column or with one large photo, and save it without a watermark.',
@@ -528,8 +528,22 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Why are the edges of my photos cut off?', a: 'Each photo fills its place without stretching, so what does not fit is trimmed. Drag it to move the part that shows, or try another layout or shape. Zooming in enlarges it, so a small photo can look soft.' },
       { q: 'How large can the collage be?', a: 'Up to 4096 pixels on its longer side. Photos larger than 2560 pixels are scaled down to that when added, which saves memory.' },
     ],
-    related: ['image-cropper', 'image-resizer'],
+    related: ['image-cropper', 'image-resizer', 'meme-maker'],
     hideInfo: true,
+  },
+  'meme-maker': {
+    about: 'Write captions on your own photo, style and turn each one, and save the picture without a watermark.',
+    steps: [
+      'Add or drop a photo.',
+      'Press Add text and type your caption. Choose its font, size, colour and outline.',
+      'Drag a text to move it, drag the handle at its corner to resize it, drag the round arrow above it to rotate it, or press the cross to remove it. Then press Download meme.',
+    ],
+    faqs: [
+      { q: 'Which font gives the classic meme look?', a: 'Anton, a tall bold font that comes with the app, in white with a black outline. Arial, Comic Sans, Georgia and Courier depend on your device, which may show a similar font instead.' },
+      { q: 'Is my work saved if I leave the page?', a: 'No. The photo and captions are held only while the page is open, so download your meme first.' },
+      { q: 'What size is the finished picture?', a: 'The size of your photo. Photos longer than 4096 pixels on a side are scaled down to that.' },
+    ],
+    related: ['image-cropper', 'image-resizer', 'collage-maker'],
   },
   'heic-to-jpg': {
     about: 'HEIC is the format iPhones use for photos, and many programs and websites cannot open it. Turn these photos into ordinary JPG or PNG files.',

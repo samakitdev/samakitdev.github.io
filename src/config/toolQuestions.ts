@@ -56,6 +56,7 @@ export const toolQuestions: Record<string, { q: string; a: string }> = {
   'image-resizer': { q: 'How do I make a photo’s file size smaller?', a: 'Add it to Image Resizer, lower the quality or the dimensions, press Process and download the result.' },
   'image-cropper': { q: 'How do I cut out part of a picture?', a: 'Open it in Image Cropper, drag the box over the part you want and press Download crop.' },
   'collage-maker': { q: 'How do I put several photos into one picture?', a: 'Add them to Collage Maker, pick a layout and press Download collage.' },
+  'meme-maker': { q: 'How do I write text on a picture to make a meme?', a: 'Open the photo in Meme Maker, press Add text, drag the caption into place and press Download meme.' },
   'heic-to-jpg': { q: 'How do I open an iPhone photo that will not display?', a: 'If it is a .heic file, HEIC to JPG turns it into a JPG that ordinary programs can open.' },
   'image-to-base64': { q: 'How do I turn a picture into Base64?', a: 'Choose it in Image to Base64 and copy the data URL, HTML or CSS.' },
   'base64-to-image': { q: 'How do I view an image stored as Base64?', a: 'Paste the string into Base64 to Image to preview and download it.' },

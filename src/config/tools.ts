@@ -1,4 +1,4 @@
-import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, Crop, Grid2x2, type LucideIcon } from 'lucide-react'
+import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, Crop, Grid2x2, Laugh, type LucideIcon } from 'lucide-react'
 import { lazy } from 'react'
 
 /** Home page groups, in the order they are shown. */
@@ -586,6 +586,17 @@ export const tools: ToolConfig[] = [
     icon: Grid2x2,
     path: '/collage-maker',
     component: lazy(() => import('@/components/CollageMaker')),
+  },
+  {
+    id: 'meme-maker',
+    category: 'Images',
+    seoTitle: 'Meme Maker: Add Text to Photos, No Upload',
+    description:
+      'Add captions to your own photo, choose font, colour and size, drag and rotate the text, and download it. No watermark.',
+    label: 'Meme Maker',
+    icon: Laugh,
+    path: '/meme-maker',
+    component: lazy(() => import('@/components/MemeMaker')),
   },
   {
     id: 'heic-to-jpg',
