@@ -1,4 +1,4 @@
-import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, Crop, type LucideIcon } from 'lucide-react'
+import { Braces, GitBranch, Scan, FileText, Fingerprint, KeyRound, Pen, Hash, Table, Timer, ShieldCheck, Globe, ArrowLeftRight, TicketCheck, Regex, FileDiff, Lock, CalendarClock, NotebookPen, QrCode, Ampersand, Binary, Palette, CaseSensitive, FileLock2, Network, FileType2, FileBadge, Terminal, Database, FileCheck2, CodeXml, Combine, Scissors, LayoutGrid, ImagePlus, FileImage, LockOpen, LockKeyhole, PenLine, TextCursorInput, Stamp, ListOrdered, WholeWord, Scaling, Images, FileCode2, Image, Crop, Grid2x2, type LucideIcon } from 'lucide-react'
 import { lazy } from 'react'
 
 /** Home page groups, in the order they are shown. */
@@ -575,6 +575,17 @@ export const tools: ToolConfig[] = [
     icon: Crop,
     path: '/image-cropper',
     component: lazy(() => import('@/components/ImageCropper')),
+  },
+  {
+    id: 'collage-maker',
+    category: 'Images',
+    seoTitle: 'Photo Collage Maker, No Upload',
+    description:
+      'Make a photo collage from up to 16 pictures, with grid layouts, spacing and background colour. No upload or watermark.',
+    label: 'Collage Maker',
+    icon: Grid2x2,
+    path: '/collage-maker',
+    component: lazy(() => import('@/components/CollageMaker')),
   },
   {
     id: 'heic-to-jpg',

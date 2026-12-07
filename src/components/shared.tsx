@@ -50,7 +50,7 @@ export function Segmented<T extends string>({
   label, options, value, onChange,
 }: {
   label: string
-  options: { value: T; label: string }[]
+  options: { value: T; label: ReactNode; title?: string }[] // set `title` when the label is an icon
   value: T
   onChange: (value: T) => void
 }) {
@@ -60,6 +60,8 @@ export function Segmented<T extends string>({
         <button
           key={option.value}
           aria-pressed={value === option.value}
+          aria-label={option.title}
+          title={option.title}
           className={cn('px-3 py-1 text-sm rounded-sm', value === option.value && 'bg-muted font-medium')}
           onClick={() => onChange(option.value)}
         >
