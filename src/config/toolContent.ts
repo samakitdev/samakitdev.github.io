@@ -236,7 +236,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'Why is my image not shown?', a: 'The preview does not fetch images from other sites. Images embedded as data are shown, and a downloaded file keeps your image addresses.' },
       { q: 'Can I use HTML inside the Markdown?', a: 'No. HTML tags are shown as text, so pasted content cannot run anything.' },
     ],
-    related: ['doc-converter', 'text-diff'],
+    related: ['doc-converter', 'text-diff', 'word-counter'],
     savesInput: true,
   },
   qr: {
@@ -487,7 +487,7 @@ export const toolContent: Record<string, ToolContent> = {
       { q: 'How are reading and speaking time worked out?', a: 'At 238 words a minute for silent reading and 130 for speaking. Your own pace may differ.' },
       { q: 'Why is the sentence count not exact?', a: 'Sentences are found from punctuation and line breaks, so an abbreviation such as “Dr. Lee” can count as an extra one.' },
     ],
-    related: ['case', 'text-diff'],
+    related: ['case', 'text-diff', 'markdown'],
     savesInput: true,
   },
   'image-resizer': {

@@ -590,7 +590,7 @@ export const tools: ToolConfig[] = [
   {
     id: 'meme-maker',
     category: 'Images',
-    seoTitle: 'Meme Maker: Add Text to Photos, No Upload',
+    seoTitle: 'Free Meme Maker: Add Text to Photos, No Upload',
     description:
       'Add captions to your own photo, choose font, colour and size, drag and rotate the text, and download it. No watermark.',
     label: 'Meme Maker',
@@ -612,9 +612,9 @@ export const tools: ToolConfig[] = [
   {
     id: 'image-to-base64',
     category: 'Images',
-    seoTitle: 'Image to Base64 Converter',
+    seoTitle: 'Image to Base64 Converter, Free and No Upload',
     description:
-      'Convert a PNG, JPG, SVG or other image to a Base64 string, data URL, HTML img tag or CSS background.',
+      'Convert a PNG, JPG, SVG or other image to a Base64 string, data URL, HTML img tag or CSS background. Nothing is uploaded.',
     label: 'Image to Base64',
     icon: FileCode2,
     path: '/image-to-base64',
@@ -623,9 +623,9 @@ export const tools: ToolConfig[] = [
   {
     id: 'base64-to-image',
     category: 'Images',
-    seoTitle: 'Base64 to Image Converter',
+    seoTitle: 'Base64 to Image Converter, Free and No Upload',
     description:
-      'Paste a Base64 string or data URL to preview the image, check its size and download it as a file.',
+      'Paste a Base64 string or data URL to preview the image, check its size and download it as a file. Nothing is uploaded.',
     label: 'Base64 to Image',
     icon: Image,
     path: '/base64-to-image',
