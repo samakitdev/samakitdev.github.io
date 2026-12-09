@@ -78,8 +78,9 @@ Phase 2 — something to rank for
       sends data anywhere, change that text
 
 Phase 3 — polish
-- [ ] Nothing to add for Open Graph, Twitter tags or structured data: `scripts/prerender.mjs`
-      writes them, with the shared image `public/og-image.png`
+- [ ] Nothing to add for Open Graph, Twitter tags, structured data (including `FAQPage` from your
+      `faqs`) or the text for crawlers without scripts: `scripts/prerender.mjs` writes them from
+      the registry and `toolContent.ts`, with the shared image `public/og-image.png`
 - [ ] Heavy libraries are imported only when needed, so the main script does not grow
 - [ ] If a path is renamed, set `oldPath` so the old address redirects
 

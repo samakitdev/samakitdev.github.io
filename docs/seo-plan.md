@@ -16,8 +16,8 @@ Still open:
 - Reducing the main script (Phase 3): 380 KB, 124 KB compressed, measured on 7 Dec 2026. Mostly
   the framework and UI libraries, so there is limited gain to be had.
 - Static redirect pages for the old paths: not needed, since they were never public.
-- Explanations are added by the app, not written into the prerendered HTML, so crawlers that do
-  not run JavaScript see only the title, description and tags.
+- About and Privacy Policy have no text in their prerendered HTML (the app draws them), and Collage
+  Maker has none because its `hideInfo` is set.
 
 ## Decide before starting
 
@@ -64,6 +64,15 @@ Left for the owner:
 2. `WebApplication` structured data per tool.
 3. Reduce the main script (380 KB, 124 KB compressed).
 4. Static redirect pages for the old paths, only if they were ever shared publicly.
+
+## Text for crawlers without JavaScript
+
+Done in code: `scripts/prerender.mjs` writes each page's text into a `<noscript>` element after
+the empty root, built by `src/utils/prerender.ts`: a tool's explanation, steps, questions and
+related links; a guide's Markdown; the home page's tool lists and questions; the guides index. People
+whose browser runs the app never see it. Tool pages also get `FAQPage` structured data from the same
+questions. Google limited FAQ rich results in 2023, so expect little from it in Google; other
+engines and AI tools may read it. Links use the base path found in the built page.
 
 ## Guides
 
