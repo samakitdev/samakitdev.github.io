@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Outlet, useLocation } from 'react-router-dom'
+import { guides } from '@/config/guides'
 import { homePage, infoPages, tools } from '@/config/tools'
 import { cn } from '@/lib/utils'
 import { toolOpened } from '@/store/slices/toolListsSlice'
@@ -55,7 +56,7 @@ export default function Layout() {
 
   useEffect(() => {
     mainRef.current?.scrollTo(0, 0)
-    const page = tool ?? [homePage, ...infoPages].find((p) => p.path === path)
+    const page = tool ?? [homePage, ...infoPages, ...guides].find((p) => p.path === path)
     if (!page) return
     document.title = `${page.seoTitle} | SamaKit`
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)

@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { Search } from 'lucide-react'
+import { guides } from '@/config/guides'
 import { categories, featuredIds, tools, type ToolConfig } from '@/config/tools'
 import { searchShortcut } from '@/lib/shortcut'
 import { cn } from '@/lib/utils'
@@ -134,6 +135,21 @@ export default function Home() {
               <ToolList tools={tools.filter((t) => t.category === category)} />
             </Section>
           ))}
+
+          {guides.length > 0 && (
+            <Section title="Guides">
+              <ul className="grid gap-1 sm:grid-cols-2 xl:grid-cols-3">
+                {guides.map((guide) => (
+                  <li key={guide.id}>
+                    <Link to={guide.path} className="block h-full rounded-lg p-3 hover:bg-accent">
+                      <span className="block text-sm font-medium">{guide.label}</span>
+                      <span className="line-clamp-2 text-sm text-muted-foreground">{guide.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
 
           <Section title="Common questions">
             <Suspense fallback={null}>

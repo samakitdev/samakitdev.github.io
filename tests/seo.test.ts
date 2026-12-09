@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { toolContent } from '@/config/toolContent'
 import { toolQuestions } from '@/config/toolQuestions'
+import { guideLoaders } from '@/config/guideContent'
+import { guides } from '@/config/guides'
 import { homePage, infoPages, tools } from '@/config/tools'
+import { guideLinks } from '@/utils/guideMarkdown'
 
 describe('page metadata', () => {
   it.each(tools)('$id has a title and description of a usable length', ({ seoTitle, description }) => {
@@ -17,7 +20,7 @@ describe('page metadata', () => {
 })
 
 describe('information pages', () => {
-  const pages = [...infoPages, ...tools]
+  const pages = [...infoPages, ...tools, ...guides]
 
   it.each(infoPages)('$path has a title and description of a usable length', ({ seoTitle, description }) => {
     expect(seoTitle.length).toBeGreaterThanOrEqual(10)
@@ -55,5 +58,39 @@ describe('page content', () => {
     expect(faqs.length).toBeLessThanOrEqual(3)
     expect(related.length).toBeGreaterThan(0)
     for (const other of related) expect(toolContent[other].related).toContain(id)
+  })
+})
+
+describe('guides', () => {
+  it.each(guides)('$id has usable metadata and a date', ({ seoTitle, description, label, path, published }) => {
+    expect(seoTitle.length).toBeGreaterThanOrEqual(10)
+    expect(seoTitle.length).toBeLessThanOrEqual(60)
+    expect(description.length).toBeGreaterThanOrEqual(50)
+    expect(description.length).toBeLessThanOrEqual(160)
+    expect(label.length).toBeGreaterThan(0)
+    expect(path).toMatch(/^\/[a-z0-9]+(-[a-z0-9]+)*$/)
+    expect(published).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it.each(guides)('$id links to tools that exist', ({ toolIds }) => {
+    expect(toolIds.length).toBeGreaterThan(0)
+    for (const id of toolIds) expect(tools.map((t) => t.id)).toContain(id)
+  })
+
+  it('has unique ids', () => {
+    expect(new Set(guides.map((g) => g.id)).size).toBe(guides.length)
+  })
+})
+
+describe('guide content', () => {
+  it('has a Markdown file for every guide and for nothing else', () => {
+    expect(Object.keys(guideLoaders).sort()).toEqual(guides.map((g) => g.id).sort())
+  })
+
+  it.each(guides)('$id only links to pages that exist, and to each tool it lists', async ({ id, toolIds }) => {
+    const known = [homePage, ...infoPages, ...tools, ...guides].map((p) => p.path)
+    const links = guideLinks(await guideLoaders[id]())
+    for (const target of links) expect(known).toContain(target)
+    for (const toolId of toolIds) expect(links).toContain(tools.find((t) => t.id === toolId)!.path)
   })
 })

@@ -83,6 +83,18 @@ Phase 3 — polish
 - [ ] Heavy libraries are imported only when needed, so the main script does not grow
 - [ ] If a path is renamed, set `oldPath` so the old address redirects
 
+### Guides (how-to pages)
+Written guides live beside the tools and are listed at `/guides`.
+1. Register it in `src/config/guides.ts` with `seoTitle` (60 max), `description` (50–160),
+   `label`, a hyphenated `path`, `published` (YYYY-MM-DD) and `toolIds`.
+2. Write its text in `src/content/guides/<id>.md`, named after the id. Plain Markdown: start with
+   a paragraph, then `##` headings (the guide's `label` is the `h1`, so use no `#`). Link to the site
+   with `[label](/path)`. Raw HTML and images are shown as text; the test checks every link goes
+   to a real page and that each tool in `toolIds` is linked.
+3. Done: there is no component to write. `GuidePage` draws it, and the route, prerendered page,
+   sitemap entry, `Article` data and a "Guides" link under each listed tool are automatic.
+Only write a guide for a search that no tool page already answers, and keep it true to the code.
+
 ### How to add a new tool
 
 1. **Create the component** in `src/components/YourTool.tsx`

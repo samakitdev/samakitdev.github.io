@@ -65,6 +65,13 @@ Left for the owner:
 3. Reduce the main script (380 KB, 124 KB compressed).
 4. Static redirect pages for the old paths, only if they were ever shared publicly.
 
+## Guides
+
+Done in code: `src/config/guides.ts` is a registry of how-to pages (the first is
+`/shrink-photo-for-email`). Each is prerendered with `Article` data, listed in the sitemap and at
+`/guides`, and linked from every tool it uses. Add guides only for searches no tool page answers,
+and check Search Console impressions before writing more.
+
 ## After launch
 
 - Verify the domain in Google Search Console and submit the sitemap.

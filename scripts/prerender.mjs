@@ -18,6 +18,7 @@ const vite = await createServer({
 
 try {
   const { homePage, infoPages, tools } = await vite.ssrLoadModule('/src/config/tools.ts')
+  const { guides } = await vite.ssrLoadModule('/src/config/guides.ts')
   const { pageHtml, sitemapXml, robotsTxt } = await vite.ssrLoadModule('/src/utils/prerender.ts')
   const template = await readFile(path.join(outDir, 'index.html'), 'utf8')
   const urls = []
@@ -26,7 +27,7 @@ try {
   // first because index.html is about to become the home page.
   await writeFile(path.join(outDir, '404.html'), template)
 
-  for (const page of [homePage, ...infoPages, ...tools]) {
+  for (const page of [homePage, ...infoPages, ...tools, ...guides]) {
     const url = siteUrl && `${siteUrl}${page.path}`
     if (url) urls.push(url)
     const html = pageHtml(template, {
@@ -36,6 +37,7 @@ try {
       imageUrl: siteUrl && `${siteUrl}/og-image.png`,
       appName: tools.includes(page) ? page.label : undefined,
       category: page.category,
+      article: guides.includes(page) ? { headline: page.label, datePublished: page.published } : undefined,
     })
     const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`
     await writeFile(path.join(outDir, file), html)
@@ -45,7 +47,7 @@ try {
     await writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml(urls))
     await writeFile(path.join(outDir, 'robots.txt'), robotsTxt(`${siteUrl}/sitemap.xml`))
   }
-  console.log(`prerender: home, ${infoPages.length} information pages and ${tools.length} tool pages${siteUrl ? `, sitemap for ${siteUrl}` : ' (no SITE_URL, so no sitemap)'}`)
+  console.log(`prerender: home, ${infoPages.length} information pages, ${tools.length} tool pages, ${guides.length} guides${siteUrl ? `, sitemap for ${siteUrl}` : ' (no SITE_URL, so no sitemap)'}`)
 } finally {
   await vite.close()
 }

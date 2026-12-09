@@ -34,6 +34,19 @@ describe('sharing tags', () => {
   })
 })
 
+describe('article tags', () => {
+  const base = { title: 't', description: 'd', url: 'https://x.dev/g' }
+  it('adds Article structured data and an article type to a guide', () => {
+    const html = pageHtml(template, { ...base, article: { headline: 'H </script>', datePublished: '2026-12-09' } })
+    expect(html).toContain('<meta property="og:type" content="article" />')
+    const json = html.match(/ld\+json">(.*?)<\/script>/)![1]
+    expect(JSON.parse(json)).toMatchObject({ '@type': 'Article', headline: 'H </script>', datePublished: '2026-12-09' })
+  })
+  it('leaves other pages as websites', () => {
+    expect(pageHtml(template, base)).toContain('content="website"')
+  })
+})
+
 describe('sitemapXml', () => {
   it('lists every address', () => {
     expect(sitemapXml(['https://x.dev/a', 'https://x.dev/b']).match(/<loc>/g)).toHaveLength(2)

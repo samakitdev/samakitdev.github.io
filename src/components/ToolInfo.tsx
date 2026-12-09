@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { guides } from '@/config/guides'
 import { toolContent } from '@/config/toolContent'
 import { tools } from '@/config/tools'
 import SponsorCards from './SponsorCards'
@@ -8,6 +9,7 @@ export default function ToolInfo({ id }: { id: string }) {
   const tool = tools.find((t) => t.id === id)
   const content = toolContent[id]
   if (!tool || !content || content.hideInfo) return null
+  const relatedGuides = guides.filter((g) => g.toolIds.includes(id))
 
   return (
     <section aria-labelledby="about-tool" className="mt-3 shrink-0 border-t pt-3 text-sm">
@@ -53,6 +55,17 @@ export default function ToolInfo({ id }: { id: string }) {
             ))}
           </ul>
         </nav>
+
+        {relatedGuides.length > 0 && (
+          <nav aria-label="Guides" className="space-y-2">
+            <h3 className="font-medium">Guides</h3>
+            <ul className="list-disc space-y-1 pl-5">
+              {relatedGuides.map((g) => (
+                <li key={g.id}><Link to={g.path} className="underline underline-offset-4">{g.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </section>
   )

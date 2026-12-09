@@ -48,6 +48,13 @@ export const infoPages = [
       'What SamaKit is, which developer, PDF and image tools it has, how it works in your browser and how to report a problem.',
   },
   {
+    path: '/guides',
+    label: 'Guides',
+    seoTitle: 'Guides: How to Edit Photos, PDFs and Files',
+    description:
+      'Short how-to guides for everyday jobs, such as making a photo small enough to email. They use SamaKit tools that run in your browser.',
+  },
+  {
     path: '/privacy-policy',
     label: 'Privacy Policy',
     seoTitle: 'Privacy Policy',

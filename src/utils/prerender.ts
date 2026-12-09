@@ -11,6 +11,8 @@ export interface PageMeta {
   appName?: string
   /** The tool's group in the registry. */
   category?: string
+  /** Set on a guide: adds Article structured data. */
+  article?: { headline: string; datePublished: string }
 }
 
 // Groups not listed are for developers.
@@ -20,11 +22,11 @@ const APP_CATEGORIES: Record<string, string> = {
   Text: 'UtilitiesApplication',
 }
 
-function headTags({ title, description, url, imageUrl, appName, category = '' }: PageMeta): string {
+function headTags({ title, description, url, imageUrl, appName, category = '', article }: PageMeta): string {
   const meta = (attr: 'name' | 'property', key: string, value: string) =>
     `<meta ${attr}="${key}" content="${escape(value)}" />`
   const tags = [
-    meta('property', 'og:type', 'website'),
+    meta('property', 'og:type', article ? 'article' : 'website'),
     meta('property', 'og:site_name', 'SamaKit'),
     meta('property', 'og:title', title),
     meta('property', 'og:description', description),
@@ -46,6 +48,20 @@ function headTags({ title, description, url, imageUrl, appName, category = '' }:
       isAccessibleForFree: true,
     }
     // "<" is escaped so that no text can close the script element early.
+    tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
+  }
+  if (article) {
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.headline,
+      description,
+      datePublished: article.datePublished,
+      ...(url && { mainEntityOfPage: url }),
+      ...(imageUrl && { image: imageUrl }),
+      author: { '@type': 'Organization', name: 'SamaKit' },
+      publisher: { '@type': 'Organization', name: 'SamaKit' },
+    }
     tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
   }
   return tags.map((tag) => `    ${tag}\n`).join('')
